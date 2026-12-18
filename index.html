@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfa Lab — Filamentos e Impressoras 3D</title>
+<meta name="claude:search" content="Loja online de filamentos e impressoras 3D com visual escuro e dourado discreto. O visitante escolhe cores de filamento PLA eSUN e Elegoo, vê o preço por quilo cair com o volume, adiciona impressoras ao carrinho e finaliza o pedido pelo WhatsApp. Parecido com uma vitrine de e-commerce com banners rotativos e calculadora de preço.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Filamentos eSUN e Elegoo e impressoras Bambu Lab, Anycubic e Snapmaker. Preço por volume a partir de 5 kg, nota fiscal e envio imediato para todo o Brasil.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4f0; --paper2:#efece6; --white:#fff; --ink:#151412; --ink2:#2a2824;
+  --muted:#77716a; --line:#e3dfd7; --line2:#d6d1c7;
+  --bronze:#a07a3a; --bronze-soft:#f1e8d6;
+  --night:#0e0d0c; --night2:#191816; --nline:#2b2925; --nmuted:#9a948a;
+  --ok:#2f7d4f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;font-size:15px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;font-weight:600;line-height:1.08}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+.num{font-family:"Inter Tight",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* announcement */
+.ann{background:var(--night);color:#d9d3c7;font-size:12.5px;letter-spacing:.02em}
+.ann .wrap{display:flex;justify-content:center;gap:36px;height:36px;align-items:center}
+.ann b{color:#fff;font-weight:600}
+.ann span.sep{width:3px;height:3px;border-radius:50%;background:#5a554d}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(246,244,240,.88);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:40px;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand .wm{font-family:Cinzel,serif;font-weight:600;font-size:18px;letter-spacing:.12em;line-height:1}
+.brand .wm small{display:block;font-family:Inter,sans-serif;font-size:9.5px;letter-spacing:.3em;color:var(--muted);margin-top:5px;font-weight:500}
+nav.main{display:flex;gap:30px;font-size:14px;font-weight:500;color:var(--ink2)}
+nav.main a{position:relative;padding:4px 0}
+nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--ink);transition:right .25s}
+nav.main a:hover::after{right:0}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.iconbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .2s}
+.iconbtn:hover{background:var(--paper2)}
+.iconbtn .n{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;display:grid;place-items:center;padding:0 5px}
+.iconbtn .n:empty{display:none}
+.searchbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:0 14px;height:42px;width:260px;background:var(--white)}
+.searchbox input{border:0;outline:0;background:transparent;font:inherit;font-size:14px;width:100%;color:var(--ink)}
+
+/* ===== hero carousel ===== */
+.hero{position:relative;overflow:hidden;height:clamp(560px,calc(100svh - 108px),700px);background:var(--night)}
+.track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;min-width:0;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.sl .wrap{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;height:100%;gap:24px;padding-bottom:72px}
+.sl h1,.sl h2{font-size:clamp(38px,4.4vw,58px);font-weight:600;margin:18px 0 20px}
+.sl p.sub{font-size:17px;max-width:460px}
+.sl .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.sl .art{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+/* themes */
+.s-dark{background:var(--night);color:#f2eee7}
+.s-dark .label{color:#c9a86a}.s-dark p.sub{color:var(--nmuted)}
+.s-dark h1 em,.s-dark h2 em{font-style:normal;color:#c9a86a}
+.s-light{background:#f2f2f2;color:var(--ink)}
+.s-light p.sub{color:var(--muted)}
+.s-warm{background:linear-gradient(110deg,#f7efe6 0%,#f8e2cc 100%);color:var(--ink)}
+.s-warm p.sub{color:#7a6a5a}
+.s-white{background:#fff;color:var(--ink)}.s-white p.sub{color:var(--muted)}
+.s-light h2 em,.s-warm h2 em,.s-white h2 em{font-style:normal;color:var(--bronze)}
+/* slide-specific */
+.u1img{width:120%;max-width:none;-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 50%,#000 55%,transparent 100%)}
+.u1meta{display:flex;gap:34px;margin-top:40px;padding-top:22px;border-top:1px solid var(--nline);max-width:480px}
+.u1meta b{display:block;font-family:"Inter Tight";font-size:22px;font-weight:600;color:#fff}
+.u1meta span{font-size:13px;color:var(--nmuted)}
+.esunimg{max-height:520px;border-radius:28px;-webkit-mask-image:radial-gradient(62% 62% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(62% 62% at 50% 50%,#000 60%,transparent 100%)}
+.calc{margin-top:28px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border:1px solid rgba(160,122,58,.2);border-radius:18px;padding:20px 22px;max-width:460px}
+.calc .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.calc .top span{font-size:13px;color:#7a6a5a}
+.calc .top b{font-family:"Inter Tight";font-size:34px;font-weight:600;letter-spacing:-.03em}
+.calc .top b small{font-size:14px;font-weight:500;color:#7a6a5a;font-family:Inter}
+.calc input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--p,10%),#e2d3c0 var(--p,10%));outline:none}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:grab;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.calc input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:grab}
+.calc .foot{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:#7a6a5a}
+.calc .foot b{color:var(--ink);font-weight:600}
+.combo-img{max-height:560px;-webkit-mask-image:radial-gradient(60% 60% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(60% 60% at 50% 50%,#000 70%,transparent 100%)}
+.combo-pts{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:28px;max-width:460px}
+.combo-pts div{font-size:14px;color:var(--muted);border-top:1px solid #dcdcd8;padding-top:10px}
+.combo-pts b{display:block;color:var(--ink);font-weight:600}
+.eleg-stage{position:relative;width:min(520px,100%);aspect-ratio:1}
+.eleg-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s,transform .45s}
+.eleg-stage img.out{opacity:0;transform:translateX(30px) scale(.97)}
+.eleg-dots{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px;max-width:420px}
+.eleg-dots button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);position:relative;transition:transform .15s}
+.eleg-dots button:hover{transform:scale(1.1)}
+.eleg-dots button::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid transparent}
+.eleg-dots button.sel::after{border-color:var(--ink)}
+.eleg-dots button:disabled{opacity:.35;cursor:not-allowed}
+.eleg-name{margin-top:14px;font-size:14px;color:var(--muted)}
+.eleg-name b{color:var(--ink);font-weight:600}
+/* controls */
+.hctl{position:absolute;left:0;right:0;bottom:30px;z-index:5;pointer-events:none}
+.hctl .wrap{display:flex;align-items:center;gap:18px}
+.prog{display:flex;gap:8px;pointer-events:auto}
+.prog button{width:56px;height:20px;position:relative;display:flex;align-items:center}
+.prog button::before{content:"";position:absolute;left:0;right:0;height:2px;background:var(--pc,rgba(255,255,255,.25))}
+.prog button i{position:absolute;left:0;height:2px;width:0;background:var(--pf,#fff)}
+.prog button.done i{width:100%}
+.prog button.on i{animation:fill var(--dur,7s) linear forwards}
+.hero.paused .prog button.on i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.hctl .lbl{font-size:12.5px;color:var(--pt,rgba(255,255,255,.6));letter-spacing:.04em}
+.arrows{display:flex;gap:8px;pointer-events:auto}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ab,rgba(255,255,255,.25));display:grid;place-items:center;color:var(--pt2,#fff);transition:.2s;background:var(--abg,transparent)}
+.arrows button:hover{background:var(--ah,rgba(255,255,255,.1))}
+.hero[data-theme=light]{--pc:rgba(0,0,0,.14);--pf:#151412;--pt:#77716a;--ab:rgba(0,0,0,.15);--pt2:#151412;--ah:rgba(0,0,0,.05);--abg:rgba(255,255,255,.6)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:14.5px;transition:transform .15s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn-light{background:#f2eee7;color:var(--night)}.btn-light:hover{background:#fff}
+.btn-line{border:1px solid #4a463f;color:#f2eee7}.btn-line:hover{border-color:#8a8378}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#000;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}.btn-dark:active{transform:scale(.98)}
+.btn-ghost{border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.6)}.btn-ghost:hover{border-color:var(--ink)}
+.btn-wa{background:#1f8f4e;color:#fff}.btn-wa:hover{background:#187a41}
+
+/* trust strip */
+.trust{border-bottom:1px solid var(--line);background:var(--white)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.tr{display:flex;gap:14px;align-items:flex-start;padding:26px 24px;border-left:1px solid var(--line)}
+.tr:first-child{border-left:0;padding-left:0}
+.tr svg{flex-shrink:0;margin-top:2px;color:var(--bronze)}
+.tr b{display:block;font-weight:600;font-size:14.5px}
+.tr span{font-size:13px;color:var(--muted)}
+
+/* category tiles */
+.tiles{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:280px 280px;gap:16px}
+.tile{position:relative;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.05)}
+.tile .t-k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.tile h3{font-size:26px;margin:6px 0 4px}
+.tile .go{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:8px}
+.tile .go svg{transition:transform .25s}
+.tile:hover .go svg{transform:translateX(4px)}
+.t1{grid-row:span 2;background:#0e0d0c;color:#f2eee7}
+.t1 img{object-fit:cover;opacity:.9}
+.t1::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%);z-index:-1}
+.t2{background:#f8e7d5}.t2 img{object-fit:cover;object-position:center}
+.t2 img,.t3 img,.t4 img,.t5 img{left:auto;right:0;width:64%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.t2{background:#f9e6d2}.t3{background:#fff}.t4{background:#f2f2f2}.t5{background:#fff}
+.t5 img{object-position:center 30%}
+.t2 .t-k,.t3 .t-k,.t4 .t-k,.t5 .t-k{color:var(--bronze);opacity:1}
+
+section{padding:110px 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.sh h2{font-size:clamp(32px,3.6vw,48px);margin-top:12px}
+.sh p{color:var(--muted);font-size:16px;max-width:460px;justify-self:end}
+
+/* product (filament) */
+.prod{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start;margin-bottom:120px}
+.prod:last-child{margin-bottom:0}
+.gallery{position:sticky;top:100px}
+.stage{background:var(--white);border:1px solid var(--line);border-radius:22px;aspect-ratio:1;overflow:hidden;display:grid;place-items:center;position:relative}
+.stage img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.stage .chip{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;font-weight:500}
+.stage .chip i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:background .3s}
+.info .brandline{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-weight:500}
+.info .brandline b{color:var(--ink);font-weight:600}
+.info h3{font-size:44px;margin:10px 0 14px}
+.info .lead{color:var(--muted);font-size:15.5px;max-width:520px}
+.specs{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin:26px 0 34px;border:1px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden}
+.specs div{padding:12px 18px;border-left:1px solid var(--line);font-size:12px;color:var(--muted)}
+.specs div:first-child{border-left:0}
+.specs b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.block-t{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;margin-bottom:12px;gap:12px}
+.block-t span{font-weight:500;color:var(--muted)}
+.tiers{border:1px solid var(--line);border-radius:14px;background:var(--white);overflow:hidden;margin-bottom:32px}
+.tier{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-top:1px solid var(--line);transition:background .2s}
+.tier:first-child{border-top:0}
+.tier .k{font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:12px}
+.tier .k::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line2);transition:.2s}
+.tier .v{font-family:"Inter Tight";font-size:20px;font-weight:600;letter-spacing:-.02em}
+.tier .v small{font-family:Inter;font-size:12px;color:var(--muted);font-weight:400;margin-left:3px}
+.tier.on{background:var(--bronze-soft)}
+.tier.on .k::before{background:var(--bronze);border-color:var(--bronze)}
+.tier .badge{font-size:11px;font-weight:600;color:var(--bronze);opacity:0}
+.tier.on .badge{opacity:1}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.sw button{width:38px;height:38px;border-radius:50%;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .15s}
+.sw button::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid transparent;transition:.15s}
+.sw button:hover{transform:scale(1.06)}
+.sw button.sel::after{border-color:var(--ink)}
+.sw button.out{cursor:not-allowed;opacity:.45}
+.sw button .q{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 4px;z-index:2}
+.sw button[data-tip]:hover::before{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:5px 9px;border-radius:6px;white-space:nowrap;z-index:5}
+.buy{display:flex;gap:12px;align-items:stretch}
+.qty{display:flex;align-items:center;border:1px solid var(--line2);border-radius:999px;background:var(--white);height:50px}
+.qty button{width:44px;height:100%;font-size:18px;color:var(--ink2);border-radius:999px}
+.qty button:hover{background:var(--paper2)}
+.qty input{width:56px;text-align:center;border:0;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--ink)}
+.qty input:focus{outline:none}
+.buy .btn-dark{flex:1}
+.summary{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.summary b{font-family:"Inter Tight";font-size:26px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+.nudge{margin-top:14px;font-size:13.5px;color:var(--ink2);display:flex;gap:12px;align-items:center}
+.nudge .bar{flex:0 0 110px;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.nudge .bar i{display:block;height:100%;background:var(--bronze);transition:width .3s}
+
+/* printers */
+.dark{background:var(--night);color:#f2eee7}
+.dark .sh p{color:var(--nmuted)}
+.dark .label{color:#c9a86a}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pc{background:var(--night2);border:1px solid var(--nline);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.pc:hover{border-color:#4a463f;transform:translateY(-3px)}
+.pc .ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc .ph img.cover{object-fit:cover;padding:0}
+.pc:hover .ph img{transform:scale(1.04)}
+.pc .in{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.pc .mk{font-size:12px;color:var(--nmuted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.pc h4{font-size:22px;margin:6px 0 10px;color:#fff}
+.pc .d{font-size:13.5px;color:var(--nmuted);margin-bottom:22px}
+.pc .pr{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pc .pr b{font-family:"Inter Tight";font-size:24px;font-weight:600;color:#fff;letter-spacing:-.02em;display:block;line-height:1.1}
+.pc .pr small{font-size:12px;color:var(--nmuted)}
+.pc .add{width:46px;height:46px;border-radius:50%;background:#f2eee7;color:var(--night);display:grid;place-items:center;flex-shrink:0;transition:.2s}
+.pc .add:hover{background:#fff;transform:rotate(90deg)}
+.pfoot{display:flex;gap:40px;margin-top:40px;padding-top:28px;border-top:1px solid var(--nline);font-size:13.5px;color:var(--nmuted);flex-wrap:wrap}
+.pfoot b{color:#f2eee7;font-weight:500}
+
+/* editorial band */
+.band{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--paper2)}
+.band .img{background:url(img/bambu-a1-mini-life.jpg) center/cover}
+.band .txt{padding:90px 72px;display:flex;flex-direction:column;justify-content:center}
+.band h2{font-size:clamp(30px,3.2vw,44px);margin:14px 0 18px}
+.band p{color:var(--muted);max-width:460px;margin-bottom:28px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:18px;margin-bottom:34px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:14.5px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:"Inter Tight";font-weight:600;color:var(--bronze)}
+.steps li b{display:block;font-weight:600}
+.steps li span{color:var(--muted);font-size:14px}
+
+/* faq */
+.faqgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:"Inter Tight";letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex-shrink:0;margin-top:6px;background:linear-gradient(var(--ink),var(--ink)) center/12px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 12px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;max-width:620px}
+
+/* footer */
+footer{background:var(--night);color:var(--nmuted);padding:80px 0 36px;font-size:14px}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.ft .brand .wm{color:#f2eee7}
+.ft p{max-width:320px;margin-top:18px}
+footer h6{color:#f2eee7;font-size:13px;font-weight:600;margin-bottom:16px}
+footer li{list-style:none;margin-bottom:10px}
+footer a:hover{color:#f2eee7}
+.copyr{border-top:1px solid var(--nline);margin-top:60px;padding-top:26px;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.wafab{position:fixed;right:24px;bottom:24px;z-index:45;height:52px;padding:0 20px 0 16px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transition:transform .2s}
+.wafab:hover{transform:translateY(-2px)}
+.wafab i{width:8px;height:8px;border-radius:50%;background:#35c46f;box-shadow:0 0 0 3px rgba(53,196,111,.25)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(14,13,12,.45);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--paper);z-index:61;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:22px}
+.dh h3 span{color:var(--muted);font-weight:400;font-size:15px;margin-left:6px}
+.db{flex:1;overflow:auto;padding:6px 26px}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci .th{width:64px;height:64px;border-radius:12px;background:var(--white);border:1px solid var(--line);overflow:hidden;position:relative}
+.ci .th img{width:100%;height:100%;object-fit:cover}
+.ci .th i{position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.ci .nm{font-size:14px;font-weight:600;line-height:1.35}
+.ci .nm small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+.ci .ctl{display:flex;align-items:center;gap:12px;margin-top:8px}
+.ci .qty{height:32px}
+.ci .qty button{width:30px;font-size:15px}
+.ci .qty input{width:28px;font-size:13px}
+.ci .rm{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.ci .val{font-family:"Inter Tight";font-weight:600;font-size:15px;align-self:start}
+.tip{margin:16px 0 4px;font-size:13px;background:var(--bronze-soft);color:#6a4f20;border-radius:10px;padding:11px 14px}
+.df{border-top:1px solid var(--line);padding:20px 26px 24px;background:var(--white)}
+.df .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:7px}
+.df .row.save{color:var(--ok)}
+.df .row.t{color:var(--ink);font-size:15px;font-weight:600;margin:14px 0 18px;padding-top:14px;border-top:1px solid var(--line);align-items:baseline}
+.df .row.t b{font-family:"Inter Tight";font-size:26px;letter-spacing:-.02em}
+.df .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.df input{width:100%;height:46px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0 14px;color:var(--ink);font:inherit;font-size:14px}
+.df input.full{grid-column:1/-1}
+.df input:focus{outline:none;border-color:var(--ink);background:#fff}
+.df .btn{width:100%}
+.df .fine{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.empty{text-align:center;padding:90px 20px;color:var(--muted)}
+.empty h4{color:var(--ink);font-size:20px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,140px);background:var(--ink);color:#fff;padding:13px 16px 13px 20px;border-radius:999px;z-index:70;transition:transform .35s cubic-bezier(.2,.8,.2,1);font-size:14px;display:flex;align-items:center;gap:16px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.toast button{color:#c9a86a;font-weight:600;font-size:13.5px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  nav.main,.searchbox{display:none}
+  .sl .wrap{grid-template-columns:1fr 1fr}
+  .eleg-stage{width:100%}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .tr:nth-child(3){border-left:0;padding-left:0}
+  .tr{border-top:1px solid var(--line)}.tr:nth-child(-n+2){border-top:0}
+  .tiles{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .t1{grid-column:span 2;grid-row:auto;min-height:360px}
+  .tile{min-height:240px}
+  .sh{grid-template-columns:1fr}.sh p{justify-self:start}
+  .prod{grid-template-columns:1fr;gap:36px}
+  .gallery{position:static}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}.band .img{min-height:340px}.band .txt{padding:64px 32px}
+  .faqgrid{grid-template-columns:1fr;gap:20px}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .hero{height:auto}
+  .sl{height:auto}
+  .sl .wrap{grid-template-columns:1fr;padding-top:28px;padding-bottom:84px;gap:0;align-items:start}
+  .sl .art{order:-1;height:240px}
+  .sl .art img{max-height:240px}
+  .u1img{width:100%}
+  .eleg-stage{width:240px}
+  .u1meta,.combo-pts,.eleg-name{display:none}
+  .calc{margin-top:20px}
+  .sl .cta{margin-top:22px}
+  .hctl{bottom:22px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .ann .wrap span:not(:first-child){display:none}
+  .hd{height:64px}
+  .sl h1,.sl h2{font-size:32px;margin:12px 0 14px}
+  .sl p.sub{font-size:15.5px}
+  .sl .art{height:210px}.sl .art img{max-height:210px}
+  .eleg-stage{width:210px}
+  .eleg-dots button{width:28px;height:28px}
+  .calc .top b{font-size:28px}
+  .hctl .lbl{display:none}
+  .arrows button{width:40px;height:40px}
+  section{padding:80px 0}
+  .trust .wrap{grid-template-columns:1fr}
+  .tr{border-left:0!important;padding:18px 0!important;border-top:1px solid var(--line)!important}.tr:first-child{border-top:0!important}
+  .tiles{grid-template-columns:1fr}.t1{grid-column:auto}
+  .info h3{font-size:34px}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs div:nth-child(3){border-left:0}.specs div:nth-child(n+3){border-top:1px solid var(--line)}
+  .pgrid{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .wafab span{display:none}.wafab{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ann"><div class="wrap">
+  <span><b>Black Friday</b> — eSUN PLA a partir de R$ 79,90/kg</span><span class="sep"></span>
+  <span>Envio imediato para todo o Brasil</span><span class="sep"></span>
+  <span>Nota fiscal em todas as compras</span>
+</div></div>
+
+<header>
+  <div class="wrap hd">
+    <a href="#" class="brand"><img src="img/logo.png" alt="Alfa Lab"><span class="wm">ALFA LAB<small>FILAMENTOS 3D</small></span></a>
+    <nav class="main"><a href="#esun">eSUN</a><a href="#elegoo">Elegoo</a><a href="#impressoras">Impressoras</a><a href="#como-comprar">Como comprar</a><a href="#duvidas">Dúvidas</a></nav>
+    <div class="hd-r">
+      <label class="searchbox"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.5"/><path d="m11.2 11.2 3.8 3.8"/></svg><input id="q" placeholder="Buscar cor ou impressora"></label>
+      <button class="iconbtn" onclick="openCart()" aria-label="Abrir carrinho"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 7.5h15l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H6.2a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M7.5 9.5V6a3.5 3.5 0 0 1 7 0v3.5"/></svg><span class="n" id="cartN"></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO CAROUSEL ================= -->
+<section class="hero" id="hero" style="padding:0" aria-roledescription="carrossel">
+  <div class="track" id="track">
+
+    <div class="sl s-dark" data-theme="dark" data-name="Snapmaker U1">
+      <div class="wrap">
+        <div class="copy-in">
+          <div class="label">Snapmaker U1 · Troca de ferramenta</div>
+          <h1>Quatro cabeçotes. <em>Zero espera</em> entre as cores.</h1>
+          <p class="sub">Cada cor tem o seu próprio bico. A U1 troca de ferramenta em segundos, quase sem desperdício de filamento e sem a torre de purga gigante.</p>
+          <div class="cta"><button class="btn btn-light" onclick="addPr('snapmaker-u1')">Adicionar ao carrinho</button><a href="#impressoras" class="btn btn-line">Ver todas as impressoras</a></div>
+          <div class="u1meta"><div><b class="num" data-price="snapmaker-u1"></b><span>à vista no Pix</span></div><div><b>4</b><span>cabeçotes independentes</span></div><div><b>1 ano</b><span>de garantia</span></div></div>
+        </div>
+        <div class="art"><img class="u1img" src="img/snapmaker-u1-hero.jpg" alt="Impressora 3D Snapmaker U1"></div>
+      </div>
+    </div>
+
+    <div class="sl s-warm" data-theme="light" data-name="eSUN PLA Basic">
+      <div class="wrap">
+        <div class="copy-in">
+          <div class="label">eSUN PLA Basic · Black Friday</div>
+          <h2>Quanto mais você imprime, <em>menos paga</em> por quilo.</h2>
+          <p class="sub">21 cores para misturar como quiser. Arraste e veja o preço cair.</p>
+          <div class="calc">
+            <div class="top"><span><b id="hk" class="num" style="font-size:15px;color:var(--ink)">6 kg</b> no pedido</span><b class="num" id="hp">R$ 84,90<small> /kg</small></b></div>
+            <input type="range" id="hr" min="1" max="15" value="6" aria-label="Quilos de filamento eSUN">
+            <div class="foot"><span>Total: <b class="num" id="ht">—</b></span><span id="hs"></span></div>
+          </div>
+          <div class="cta"><a href="#esun" class="btn btn-dark">Escolher as cores</a></div>
+        </div>
+        <div class="art"><img class="esunimg" src="img/esun-pla-basic.jpg" alt="Carretel de filamento eSUN PLA Basic"></div>
+      </div>
+    </div>
+
+    <div class="sl s-white" data-theme="light" data-name="Elegoo PLA Basic">
+      <div class="wrap">
+        <div class="copy-in">
+          <div class="label">Elegoo PLA Basic · R$ 84,90/kg acima de 5 kg</div>
+          <h2>Cores vivas. <em>Impressão rápida.</em> Preço justo.</h2>
+          <p class="sub">Toque nas cores e veja cada carretel. Diâmetro consistente para imprimir sem susto do primeiro ao último metro.</p>
+          <div class="eleg-dots" id="edots"></div>
+          <div class="eleg-name" id="ename"></div>
+          <div class="cta"><button class="btn btn-dark" id="eadd">Adicionar 1 kg</button><a href="#elegoo" class="btn btn-ghost">Ver detalhes</a></div>
+        </div>
+        <div class="art"><div class="eleg-stage" id="estage"></div></div>
+      </div>
+    </div>
+
+    <div class="sl s-light" data-theme="light" data-name="Bambu Lab A1 Combo">
+      <div class="wrap">
+        <div class="copy-in">
+          <div class="label">Bambu Lab A1 Combo · Multicolor</div>
+          <h2>Sua primeira multicolor, <em>pronta em 15 minutos.</em></h2>
+          <p class="sub">A1 com AMS lite: até quatro cores na mesma peça, calibração totalmente automática e funcionamento silencioso.</p>
+          <div class="combo-pts">
+            <div><b>Até 4 cores</b>troca automática</div>
+            <div><b>Auto-calibração</b>nivelamento e fluxo</div>
+            <div><b class="num" data-price="bambu-a1-combo"></b>à vista no Pix</div>
+            <div><b>Também a A1 Mini</b>a partir de <span class="num" data-price="bambu-a1-mini"></span></div>
+          </div>
+          <div class="cta"><button class="btn btn-dark" onclick="addPr('bambu-a1-combo')">Adicionar ao carrinho</button><a href="#impressoras" class="btn btn-ghost">Comparar modelos</a></div>
+        </div>
+        <div class="art"><img class="combo-img" src="img/bambu-a1-combo.jpg" alt="Bambu Lab A1 Combo com AMS lite"></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="hctl"><div class="wrap">
+    <div class="arrows"><button onclick="hgo(hi-1)" aria-label="Anterior"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button><button onclick="hgo(hi+1)" aria-label="Próximo"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    <div class="prog" id="prog"></div>
+    <span class="lbl" id="hlbl"></span>
+  </div></div>
+</section>
+
+<div class="trust"><div class="wrap">
+  <div class="tr"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 5.5h11v9h-11zM12.5 8.5h4l3 3.2v2.8h-7"/><circle cx="5.5" cy="16.5" r="1.8"/><circle cx="16" cy="16.5" r="1.8"/></svg><div><b>Envio imediato</b><span>Pedidos pagos saem no mesmo dia</span></div></div>
+  <div class="tr"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2 3.5 5v6c0 4.6 3.2 7.6 7.5 9 4.3-1.4 7.5-4.4 7.5-9V5z"/><path d="m7.5 11 2.5 2.5 4.5-5"/></svg><div><b>Originais e com nota</b><span>Revenda autorizada das marcas</span></div></div>
+  <div class="tr"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11h16M11 3v16"/><circle cx="11" cy="11" r="8"/></svg><div><b>Preço por volume</b><span>Misture cores e pague menos por kg</span></div></div>
+  <div class="tr"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 13v-2a7 7 0 0 1 14 0v2"/><rect x="2.5" y="12" width="4" height="6" rx="1.5"/><rect x="15.5" y="12" width="4" height="6" rx="1.5"/></svg><div><b>Suporte de verdade</b><span>Ajuda na escolha e no pós-venda</span></div></div>
+</div></div>
+
+<!-- ================= CATEGORY TILES ================= -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sh reveal"><div><div class="label">Loja</div><h2>Tudo para imprimir,<br>num lugar só.</h2></div><p>Filamentos das marcas que você já conhece e as impressoras mais procuradas do momento.</p></div>
+    <div class="tiles">
+      <a class="tile t1 reveal" href="#impressoras"><img src="img/snapmaker-u1-lifestyle.jpg" alt="" style="object-position:72% center"><span class="t-k">Impressoras 3D</span><h3>Bambu Lab, Anycubic e Snapmaker</h3><span class="go">Ver impressoras <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a>
+      <a class="tile t2 reveal" href="#esun"><img src="img/esun-pla-basic.jpg" alt=""><span class="t-k">eSUN</span><h3>PLA Basic</h3><span class="go">21 cores <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a>
+      <a class="tile t3 reveal" href="#elegoo"><img src="img/elegoo/roxo.jpg" alt=""><span class="t-k">Elegoo</span><h3>PLA Basic</h3><span class="go">14 cores <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a>
+      <a class="tile t4 reveal" href="#impressoras"><img src="img/bambu-a1-mini.jpg" alt=""><span class="t-k">Para começar</span><h3>A1 Mini</h3><span class="go">a partir de <span class="num" data-price="bambu-a1-mini"></span></span></a>
+      <a class="tile t5 reveal" href="#impressoras"><img src="img/anycubic-kobra-x.jpg" alt=""><span class="t-k">Multicolor</span><h3>Kobra X</h3><span class="go"><span class="num" data-price="anycubic-kobra-x"></span> no Pix</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="filamentos">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div><div class="label">Filamentos PLA · 1,75 mm · 1 kg</div><h2>Escolha as cores.<br>O preço cai sozinho.</h2></div>
+      <p>O desconto vale pelo total de quilos da marca no carrinho, não por cor. Monte a sua paleta e acompanhe a faixa de preço em tempo real.</p>
+    </div>
+    <div id="filList"></div>
+  </div>
+</section>
+
+<section id="impressoras" class="dark">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div><div class="label">Impressoras 3D · Black Friday</div><h2>As máquinas certas<br>para cada etapa.</h2></div>
+      <p>Da primeira impressão à produção multicolor. Todas com garantia de 1 ano do fabricante e ajuda da Alfa Lab na configuração inicial.</p>
+    </div>
+    <div class="pgrid" id="printers"></div>
+    <div class="pfoot"><span><b>Pix</b> — preços à vista</span><span><b>Nota fiscal</b> em todas as compras</span><span><b>Garantia</b> de 1 ano do fabricante</span><span><b>Frete</b> calculado no atendimento</span></div>
+  </div>
+</section>
+
+<div class="band" id="como-comprar">
+  <div class="img" role="img" aria-label="Bambu Lab A1 Mini imprimindo em várias cores"></div>
+  <div class="txt reveal">
+    <div class="label">Como comprar</div>
+    <h2>Sem cadastro. Atendimento de gente.</h2>
+    <p>Você monta o pedido aqui e finaliza com a gente no WhatsApp. Confirmamos estoque, calculamos o frete e enviamos o Pix na hora.</p>
+    <ol class="steps">
+      <li><div><b>Monte o carrinho</b><span>Cores, quilos e impressoras. Descontos por volume entram automaticamente.</span></div></li>
+      <li><div><b>Informe nome e CEP</b><span>Para cotarmos o frete mais rápido e mais barato.</span></div></li>
+      <li><div><b>Finalize no WhatsApp</b><span>Seu pedido chega pronto, item por item, com o total.</span></div></li>
+    </ol>
+    <div><button class="btn btn-dark" onclick="openCart()">Ver meu carrinho</button></div>
+  </div>
+</div>
+
+<section id="duvidas">
+  <div class="wrap faqgrid">
+    <div class="reveal"><div class="label">Dúvidas</div><h2 style="font-size:clamp(32px,3.6vw,48px);margin-top:12px">Perguntas<br>frequentes</h2><p style="color:var(--muted);margin-top:18px;max-width:340px">Não achou o que procurava? <a href="#" data-wa target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Fale com a gente</a>.</p></div>
+    <div>
+      <details open><summary>Posso misturar cores para ganhar o preço de volume?</summary><p>Sim. O desconto conta o total de quilos da mesma marca. Três quilos de Preto e três de Branco eSUN somam seis quilos, e todos saem pelo preço da faixa acima de 5 kg.</p></details>
+      <details><summary>Os produtos são originais?</summary><p>Sim. Trabalhamos apenas com produtos originais eSUN, Elegoo, Bambu Lab, Anycubic e Snapmaker, de revenda autorizada e sempre com nota fiscal.</p></details>
+      <details><summary>Qual o prazo de envio?</summary><p>Pedidos pagos são despachados no mesmo dia útil para todo o Brasil. O prazo de entrega depende da transportadora escolhida e do seu CEP.</p></details>
+      <details><summary>As impressoras têm garantia?</summary><p>Todas têm 1 ano de garantia do fabricante. Além disso, ajudamos na instalação, calibração e nas primeiras impressões.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p>Os preços do site são para pagamento via Pix. Outras formas podem ser combinadas no atendimento.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><a href="#" class="brand"><img src="img/logo.png" alt=""><span class="wm">ALFA LAB<small>FILAMENTOS 3D</small></span></a><p>Filamentos e impressoras 3D originais, com preço justo, envio imediato e suporte de quem imprime de verdade.</p></div>
+      <div><h6>Loja</h6><ul><li><a href="#esun">Filamento eSUN</a></li><li><a href="#elegoo">Filamento Elegoo</a></li><li><a href="#impressoras">Impressoras 3D</a></li></ul></div>
+      <div><h6>Ajuda</h6><ul><li><a href="#como-comprar">Como comprar</a></li><li><a href="#duvidas">Perguntas frequentes</a></li><li><a href="#" data-wa target="_blank" rel="noopener">Falar no WhatsApp</a></li></ul></div>
+      <div><h6>Contato</h6><ul><li><a href="#" data-wa target="_blank" rel="noopener">WhatsApp</a></li><li id="ftIg"></li></ul></div>
+    </div>
+    <div class="copyr"><span>© <span id="yr"></span> Alfa Lab Filamentos 3D</span><span>Preços para pagamento via Pix, sujeitos à disponibilidade de estoque.</span></div>
+  </div>
+</footer>
+
+<a class="wafab" href="#" data-wa target="_blank" rel="noopener"><i></i><span>Fale com a gente</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <div class="dh"><h3>Carrinho<span id="dhN"></span></h3><button class="iconbtn" onclick="closeCart()" aria-label="Fechar"><svg width="16" height="16" stroke="currentColor" stroke-width="1.6"><path d="m3 3 10 10M13 3 3 13"/></svg></button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast"><span id="toastMsg"></span><button onclick="openCart()">Ver carrinho</button></div>
+
+<script>
+/* ================== CONFIGURAÇÃO DA LOJA ==================
+   Preços, cores e contatos ficam todos aqui. */
+const STORE = {
+  whatsapp: "5511925021472",          // número com DDI+DDD, só dígitos
+  instagram: "@alfa_lab3d",           // @ do Instagram (vazio = não aparece no rodapé)
+};
+
+const FILAMENTS = [
+  {
+    id:"esun", brand:"eSUN", name:"PLA Basic",
+    lead:"O PLA de uso diário da eSUN: fácil de imprimir, acabamento limpo, alta precisão dimensional e baixo odor. Carretel com marcação do peso restante.",
+    specs:[["Material","PLA"],["Diâmetro","1,75 mm"],["Peso","1 kg"],["Odor","Baixo"]],
+    tiers:[{min:1,price:89.90,label:"1 a 4 kg"},{min:5,price:84.90,label:"5 a 9 kg"},{min:10,price:79.90,label:"10 kg ou mais"}],
+    photo:()=> "img/esun-pla-basic.jpg",
+    colors:[
+      ["Branco","#f4f4f2"],["Branco Osso","#e6dcc4"],["Preto","#1b1b1d"],["Bege","#e9b98a"],["Amarelo","#f5cf12"],
+      ["Laranja","#f36b12"],["Vermelho","#e11a22"],["Vermelho Bombeiro","#b3141b"],["Verde","#1fb532"],["Verde Claro","#93e05a"],
+      ["Verde Oliva","#5a7a1f"],["Verde Turquesa","#18b6c0"],["Azul","#1847d8"],["Azul Bebê","#a9d4f5"],["Azul Céu","#5aaee8"],
+      ["Marrom","#6b3a1c"],["Rosa Pêssego","#f4a3a0"],["Rosa Bebê","#f5b9d2"],["Roxo","#8b3fd6"],["Roxo Uva","#5e22a8"],["Dourado","#d9a521"]
+    ]
+  },
+  {
+    id:"elegoo", brand:"Elegoo", name:"PLA Basic",
+    lead:"Consistência de diâmetro e cores vivas, pensado para impressão rápida. Imprime de 190 a 220 °C com mesa entre 30 e 60 °C.",
+    specs:[["Material","PLA"],["Diâmetro","1,75 mm"],["Peso","1 kg"],["Bico","190–220 °C"]],
+    tiers:[{min:1,price:89.90,label:"1 a 4 kg"},{min:5,price:84.90,label:"5 kg ou mais"}],
+    photo:c=> "img/elegoo/"+slug(c)+".jpg",
+    colors:[
+      ["Preto","#1b1b1d"],["Branco","#f4f4f2"],["Marrom","#7a4422"],["Azul Escuro","#1c48c9"],["Cinza","#9a9a9a",true],["Verde Neon","#3ee02c"],
+      ["Roxo","#8a3fe0"],["Vermelho","#d5141c"],["Laranja","#f7930f"],["Azul Céu","#52cfee"],["Amarelo","#f6dc1a"],
+      ["Verde Mar","#2fd1b4",true],["Rosa","#f6b3cc"],["Bege","#efe0c4"]
+    ]
+  }
+];
+
+const PRINTERS = [
+  {id:"bambu-a1-mini", brand:"Bambu Lab", name:"A1 Mini", price:1890, img:"img/bambu-a1-mini.jpg",
+   desc:"Compacta, silenciosa e com calibração automática. A melhor porta de entrada para a impressão 3D."},
+  {id:"anycubic-kobra-x", brand:"Anycubic", name:"Kobra X", price:3390, img:"img/anycubic-kobra-x.jpg",
+   desc:"Multicolor de série com quatro carretéis e área de impressão generosa. Excelente custo-benefício."},
+  {id:"bambu-a1-combo", brand:"Bambu Lab", name:"A1 Combo", price:3890, img:"img/bambu-a1-combo.jpg",
+   desc:"A1 com AMS lite: até quatro cores na mesma peça, troca automática e calibração completa."},
+  {id:"snapmaker-u1", brand:"Snapmaker", name:"U1", price:10490, img:"img/snapmaker-u1.jpg", cover:true,
+   desc:"Troca de ferramenta com quatro cabeçotes independentes. Multicolor rápido e quase sem desperdício."},
+];
+/* ========================================================= */
+
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $ = s => document.querySelector(s);
+function slug(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g,"-"); }
+
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart = LS.get("alfa_cart2",[]);
+const sel = {}, qty = {};
+const save = () => LS.set("alfa_cart2",cart);
+const tierFor = (f,kg) => f.tiers.reduce((t,x)=>kg>=x.min?x:t, f.tiers[0]);
+const brandKg = id => cart.filter(i=>i.type==="fil"&&i.brand===id).reduce((s,i)=>s+i.qty,0);
+const fil = id => FILAMENTS.find(x=>x.id===id);
+
+/* ---------- filaments ---------- */
+function renderFil(){
+  $("#filList").innerHTML = FILAMENTS.map(f=>{
+    sel[f.id] ??= (f.id==="esun"?"Laranja":f.colors.find(c=>!c[2])[0]); qty[f.id] ??= 1;
+    return `<article class="prod" id="${f.id}">
+      <div class="gallery reveal"><div class="stage"><img id="ph-${f.id}" alt="${f.brand} ${f.name}"><div class="chip"><i id="chipc-${f.id}"></i><span id="chipn-${f.id}"></span></div></div></div>
+      <div class="info reveal">
+        <div class="brandline"><b>${f.brand}</b><span>·</span><span>${f.colors.length} cores</span></div>
+        <h3>${f.brand} ${f.name}</h3>
+        <p class="lead">${f.lead}</p>
+        <div class="specs">${f.specs.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("")}</div>
+        <div class="block-t">Preço por quilo <span>vale para a soma das cores ${f.brand}</span></div>
+        <div class="tiers" id="tiers-${f.id}"></div>
+        <div class="block-t">Cor <span id="cname-${f.id}"></span></div>
+        <div class="sw" id="sw-${f.id}"></div>
+        <div class="buy">
+          <div class="qty"><button onclick="stepQ('${f.id}',-1)" aria-label="Menos">−</button><input id="q-${f.id}" value="1" inputmode="numeric" aria-label="Quilos" oninput="setQ('${f.id}',this.value,true)"><button onclick="stepQ('${f.id}',1)" aria-label="Mais">+</button></div>
+          <button class="btn btn-dark" onclick="addFil('${f.id}')">Adicionar ao carrinho</button>
+        </div>
+        <div class="summary"><span id="sl-${f.id}"></span><b id="sv-${f.id}"></b></div>
+        <div class="nudge" id="nd-${f.id}"></div>
+      </div></article>`;
+  }).join("");
+  FILAMENTS.forEach(f=>updFil(f.id));
+}
+function updFil(id){
+  const f = fil(id), inCart = brandKg(id), q = qty[id], kg = inCart+q, t = tierFor(f,kg);
+  const col = f.colors.find(c=>c[0]===sel[id]);
+  const ph = $("#ph-"+id), src = f.photo(col[0]);
+  if(ph.getAttribute("src")!==src){ ph.style.opacity=0; const im=new Image(); im.onload=()=>{ph.src=src;ph.style.opacity=1}; im.src=src; }
+  $("#chipc-"+id).style.background = col[1];
+  $("#chipn-"+id).textContent = col[0];
+  $("#cname-"+id).textContent = col[0];
+  $("#tiers-"+id).innerHTML = f.tiers.map(x=>`<div class="tier ${x===t?"on":""}"><span class="k">${x.label} <span class="badge">sua faixa</span></span><span class="v num">${brl(x.price)}<small>/kg</small></span></div>`).join("");
+  $("#sw-"+id).innerHTML = f.colors.map(([n,c,out])=>{
+    const qq = cart.filter(i=>i.brand===id&&i.color===n).reduce((s,i)=>s+i.qty,0);
+    return `<button class="${n===sel[id]?"sel":""} ${out?"out":""}" style="background:${c}" data-tip="${n}${out?" — esgotado":""}" data-search="${slug(f.brand+" "+n)}" aria-label="${n}" ${out?"disabled":""} onclick="pick('${id}','${n}')">${qq?`<span class="q">${qq}</span>`:""}</button>`;
+  }).join("");
+  $("#sl-"+id).textContent = `${q} kg × ${brl(t.price)}`;
+  $("#sv-"+id).textContent = brl(q*t.price);
+  const next = f.tiers.find(x=>x.min>kg), top = f.tiers[f.tiers.length-1].min;
+  $("#nd-"+id).innerHTML = `<span class="bar"><i style="width:${Math.min(100,kg/top*100)}%"></i></span><span>${
+    next ? `${inCart?`${inCart} kg no carrinho. `:""}Mais <b>${next.min-kg} kg</b> e todo o ${f.brand} sai por <b>${brl(next.price)}/kg</b>.`
+         : `Melhor preço garantido: <b>${brl(t.price)}/kg</b> em todo o ${f.brand}.`}</span>`;
+}
+function pick(id,n){ sel[id]=n; updFil(id); }
+function setQ(id,v,typing){ qty[id]=Math.max(1,Math.min(99,parseInt(v)||1)); if(!typing) $("#q-"+id).value=qty[id]; updFil(id); }
+function stepQ(id,d){ setQ(id,qty[id]+d); }
+function addFil(id,color,q){
+  const f=fil(id), n=color||sel[id]; q=q||qty[id];
+  const ex=cart.find(i=>i.brand===id&&i.color===n);
+  ex ? ex.qty+=q : cart.push({type:"fil",brand:id,color:n,qty:q});
+  save(); if(!color){ qty[id]=1; $("#q-"+id).value=1; } renderCart();
+  toast(`${q} kg de ${f.brand} ${n} no carrinho`);
+}
+
+/* ---------- printers ---------- */
+function renderPrinters(){
+  $("#printers").innerHTML = PRINTERS.map(p=>`<article class="pc reveal" data-search="${slug(p.brand+" "+p.name)}">
+    <div class="ph"><img class="${p.cover?"cover":""}" src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy"></div>
+    <div class="in"><span class="mk">${p.brand}</span><h4>${p.name}</h4><p class="d">${p.desc}</p>
+    <div class="pr"><div><b class="num">${brl(p.price)}</b><small>à vista no Pix</small></div>
+    <button class="add" onclick="addPr('${p.id}')" aria-label="Adicionar ${p.name} ao carrinho"><svg width="16" height="16" stroke="currentColor" stroke-width="1.8"><path d="M8 2v12M2 8h12"/></svg></button></div></div></article>`).join("");
+  document.querySelectorAll("[data-price]").forEach(el=>el.textContent=brl(PRINTERS.find(p=>p.id===el.dataset.price).price));
+}
+function addPr(id){
+  const ex=cart.find(i=>i.type==="pr"&&i.id===id); ex?ex.qty++:cart.push({type:"pr",id,qty:1});
+  save(); renderCart(); const p=PRINTERS.find(x=>x.id===id); toast(`${p.brand} ${p.name} no carrinho`);
+}
+
+/* ---------- cart ---------- */
+function lines(){
+  return cart.map((i,idx)=>{
+    if(i.type==="fil"){
+      const f=fil(i.brand), t=tierFor(f,brandKg(i.brand)), c=f.colors.find(x=>x[0]===i.color);
+      return {idx,i,title:`${f.brand} ${f.name}`,sub:`${i.color} · ${brl(t.price)}/kg`,unit:"kg",full:f.tiers[0].price,total:i.qty*t.price,img:f.photo(i.color),dot:c[1]};
+    }
+    const p=PRINTERS.find(x=>x.id===i.id);
+    return {idx,i,title:`${p.brand} ${p.name}`,sub:"Impressora 3D",unit:"un",full:p.price,total:i.qty*p.price,img:p.img};
+  });
+}
+function renderCart(){
+  const L=lines(), n=cart.reduce((s,i)=>s+i.qty,0);
+  $("#cartN").textContent = n||""; $("#dhN").textContent = n?`(${n})`:"";
+  if(!L.length){
+    $("#cartBody").innerHTML=`<div class="empty"><h4>Seu carrinho está vazio</h4><p>Escolha suas cores e monte o pedido.</p><a href="#filamentos" class="btn btn-dark" style="margin-top:22px" onclick="closeCart()">Ver filamentos</a></div>`;
+    $("#cartFoot").innerHTML=""; FILAMENTS.forEach(f=>updFil(f.id)); return;
+  }
+  const total=L.reduce((s,l)=>s+l.total,0), full=L.reduce((s,l)=>s+l.i.qty*l.full,0);
+  const tips=FILAMENTS.map(f=>{const kg=brandKg(f.id); if(!kg) return ""; const nx=f.tiers.find(x=>x.min>kg);
+    return nx?`<div class="tip">Faltam ${nx.min-kg} kg de ${f.brand} para todo o ${f.brand} cair para ${brl(nx.price)}/kg.</div>`:"";}).join("");
+  $("#cartBody").innerHTML = tips + L.map(l=>`<div class="ci">
+    <div class="th"><img src="${l.img}" alt="">${l.dot?`<i style="background:${l.dot}"></i>`:""}</div>
+    <div><div class="nm">${l.title}<small>${l.sub}</small></div>
+      <div class="ctl"><div class="qty"><button onclick="chq(${l.idx},-1)" aria-label="Menos">−</button><input value="${l.i.qty}" readonly aria-label="Quantidade"><button onclick="chq(${l.idx},1)" aria-label="Mais">+</button></div><span style="font-size:12.5px;color:var(--muted)">${l.unit}</span><button class="rm" onclick="rm(${l.idx})">Remover</button></div></div>
+    <div class="val num">${brl(l.total)}</div></div>`).join("");
+  const c=LS.get("alfa_cli",{});
+  $("#cartFoot").innerHTML=`
+    <div class="row"><span>Subtotal</span><span class="num">${brl(full)}</span></div>
+    ${full-total>0.001?`<div class="row save"><span>Desconto por volume</span><span class="num">− ${brl(full-total)}</span></div>`:""}
+    <div class="row"><span>Frete</span><span>Calculado no atendimento</span></div>
+    <div class="row t"><span>Total no Pix</span><b class="num">${brl(total)}</b></div>
+    <div class="fields"><input class="full" id="cNome" placeholder="Nome" autocomplete="name" value="${c.nome||""}"><input id="cCep" placeholder="CEP" inputmode="numeric" autocomplete="postal-code" value="${c.cep||""}"><input id="cCid" placeholder="Cidade / UF" value="${c.cid||""}"></div>
+    <a class="btn btn-wa" id="waGo" href="#" target="_blank" rel="noopener">Finalizar pelo WhatsApp</a>
+    <p class="fine">Você confirma o pedido e o frete com a nossa equipe antes de pagar.</p>`;
+  syncCheckout();
+  FILAMENTS.forEach(f=>updFil(f.id));
+}
+function chq(idx,d){ cart[idx].qty+=d; if(cart[idx].qty<1) cart.splice(idx,1); save(); renderCart(); }
+function rm(idx){ cart.splice(idx,1); save(); renderCart(); }
+function openCart(){ $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#toast").classList.remove("on"); }
+function closeCart(){ $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeCart(); });
+
+const waUrl = t => `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(t)}`;
+function orderMsg(){
+  const nome=$("#cNome").value.trim(), cep=$("#cCep").value.trim(), cid=$("#cCid").value.trim();
+  const L=lines(), total=L.reduce((s,l)=>s+l.total,0);
+  return ["Olá, Alfa Lab! Quero fazer este pedido pelo site:","",
+    ...L.map(l=>`• ${l.title}${l.dot?` — ${l.i.color}`:""}: ${l.i.qty} ${l.unit} = ${brl(l.total)}`),"",
+    `*Total no Pix: ${brl(total)}* (+ frete)`,"",`Nome: ${nome}`,`CEP: ${cep}${cid?` (${cid})`:""}`].join("\n");
+}
+/* the finalize button is a real link (works inside sandboxed viewers); its href follows the form */
+function syncCheckout(){ const a=$("#waGo"); if(a) a.href=waUrl(orderMsg()); }
+document.addEventListener("input",e=>{ if(e.target.closest("#cartFoot")) syncCheckout(); });
+document.addEventListener("click",e=>{
+  const a=e.target.closest("#waGo"); if(!a) return;
+  const nome=$("#cNome").value.trim(), cep=$("#cCep").value.trim(), cid=$("#cCid").value.trim();
+  if(!nome||!cep){ e.preventDefault(); toast("Preencha nome e CEP para calcularmos o frete",true); (nome?$("#cCep"):$("#cNome")).focus(); return; }
+  LS.set("alfa_cli",{nome,cep,cid}); syncCheckout();
+});
+function setWaLinks(){ document.querySelectorAll("[data-wa]").forEach(a=>a.href=waUrl("Olá, Alfa Lab! Vim pelo site e tenho uma dúvida.")); }
+
+let tt; function toast(m,plain){ $("#toastMsg").textContent=m; $("#toast button").style.display=plain?"none":""; $("#toast").classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>$("#toast").classList.remove("on"),2800); }
+
+/* ---------- search ---------- */
+$("#q").addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return; const q=slug(e.target.value.trim()); if(!q) return;
+  const el=[...document.querySelectorAll("[data-search]")].find(x=>x.dataset.search.includes(q));
+  if(!el){ toast("Nada encontrado para essa busca",true); return; }
+  if(el.tagName==="BUTTON") el.click();
+  (el.tagName==="BUTTON" ? el.closest(".prod") : el).scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* ---------- hero carousel (native scroll-snap: real swipe on touch and trackpad) ---------- */
+const hero=$("#hero"), track=$("#track"), slides=[...track.children], DUR=7000, IDLE=9000;
+let hi=-1, timer=null, holdUntil=0, inView=true;
+$("#prog").innerHTML=slides.map((s,i)=>`<button aria-label="Ir para ${s.dataset.name}" onclick="hgo(${i})"><i></i></button>`).join("");
+hero.style.setProperty("--dur",DUR+"ms");
+function setActive(i){
+  if(i===hi) return; hi=i;
+  slides.forEach((s,k)=>{ s.classList.toggle("on",k===hi); s.setAttribute("aria-hidden",k!==hi); });
+  hero.dataset.theme=slides[hi].dataset.theme;
+  $("#hlbl").textContent=`${String(hi+1).padStart(2,"0")} / ${String(slides.length).padStart(2,"0")} — ${slides[hi].dataset.name}`;
+  restartBar(); schedule();
+}
+function restartBar(){
+  [...$("#prog").children].forEach((b,k)=>{ b.className=k<hi?"done":""; });
+  const cur=$("#prog").children[hi]; void cur.offsetWidth; cur.className="on";
+  hero.classList.toggle("paused", Date.now()<holdUntil || !inView);
+}
+function hgo(i){
+  i=(i+slides.length)%slides.length;
+  track.scrollTo({left:i*track.clientWidth,behavior:"smooth"});
+  hold(); setActive(i);
+}
+function schedule(){
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    if(!inView||document.hidden||Date.now()<holdUntil){ schedule(); return; }
+    track.scrollTo({left:((hi+1)%slides.length)*track.clientWidth,behavior:"smooth"}); setActive((hi+1)%slides.length);
+  }, Date.now()<holdUntil ? holdUntil-Date.now()+200 : DUR);
+}
+/* pause only while the visitor is actually using a banner, then resume */
+function hold(){ holdUntil=Date.now()+IDLE; hero.classList.add("paused"); clearTimeout(timer); timer=setTimeout(()=>{ hero.classList.remove("paused"); restartBar(); schedule(); },IDLE); }
+["pointerdown","wheel","keydown","input"].forEach(ev=>hero.addEventListener(ev,e=>{ if(ev==="wheel"&&Math.abs(e.deltaX)<Math.abs(e.deltaY)) return; hold(); },{passive:true}));
+let st; track.addEventListener("scroll",()=>{ clearTimeout(st); st=setTimeout(()=>setActive(Math.round(track.scrollLeft/track.clientWidth)),80); },{passive:true});
+addEventListener("resize",()=>{ track.scrollTo({left:hi*track.clientWidth}); });
+new IntersectionObserver(([e])=>{ inView=e.isIntersecting; hero.classList.toggle("paused",!inView); if(inView){ restartBar(); schedule(); } },{threshold:.4}).observe(hero);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ restartBar(); schedule(); } });
+document.addEventListener("keydown",e=>{ if(/INPUT|TEXTAREA/.test(e.target.tagName)||!inView) return; if(e.key==="ArrowRight") hgo(hi+1); if(e.key==="ArrowLeft") hgo(hi-1); });
+
+/* banner 2: eSUN volume calculator */
+const hr=$("#hr"), ES=fil("esun");
+function calc(){
+  const kg=+hr.value, t=tierFor(ES,kg), nx=ES.tiers.find(x=>x.min>kg), save=(ES.tiers[0].price-t.price)*kg;
+  hr.style.setProperty("--p",((kg-1)/14*100)+"%");
+  $("#hk").textContent=kg+" kg";
+  $("#hp").innerHTML=`${brl(t.price)}<small> /kg</small>`;
+  $("#ht").textContent=brl(kg*t.price);
+  $("#hs").innerHTML= nx ? `+${nx.min-kg} kg → <b>${brl(nx.price)}/kg</b>` : `Economia de <b>${brl(save)}</b>`;
+}
+hr.addEventListener("input",calc); calc();
+
+/* banner 3: Elegoo color picker */
+const EL=fil("elegoo"), avail=EL.colors.filter(c=>!c[2]);
+let ecur=avail[0][0];
+$("#estage").innerHTML=EL.colors.map(([n])=>`<img src="${EL.photo(n)}" alt="Elegoo PLA Basic ${n}" data-c="${n}" class="${n===ecur?"":"out"}" loading="lazy">`).join("");
+function epick(n){
+  ecur=n;
+  document.querySelectorAll("#estage img").forEach(im=>im.classList.toggle("out",im.dataset.c!==n));
+  document.querySelectorAll("#edots button").forEach(b=>b.classList.toggle("sel",b.dataset.c===n));
+  $("#ename").innerHTML=`<b>${n}</b> · em estoque`;
+}
+$("#edots").innerHTML=EL.colors.map(([n,c,out])=>`<button data-c="${n}" style="background:${c}" aria-label="${n}${out?" esgotado":""}" title="${n}${out?" — esgotado":""}" ${out?"disabled":""} onclick="epick('${n}')"></button>`).join("");
+$("#eadd").onclick=()=>addFil("elegoo",ecur,1);
+epick(ecur);
+
+/* ---------- boot ---------- */
+if(STORE.instagram){ const h=STORE.instagram.replace("@",""); $("#ftIg").innerHTML=`<a href="https://instagram.com/${h}" target="_blank" rel="noopener">Instagram ${STORE.instagram}</a>`; } else $("#ftIg").remove();
+$("#yr").textContent=new Date().getFullYear();
+setWaLinks(); renderFil(); renderPrinters(); renderCart(); setActive(0);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
